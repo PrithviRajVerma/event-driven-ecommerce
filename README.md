@@ -782,6 +782,7 @@ docker compose -f docker-compose.full.yml ps
 **Port & Documentation Matrix:**
 | Component | Port | Endpoint / URL | Swagger UI / Documentation |
 | :--- | :--- | :--- | :--- |
+| **Web Frontend** | 5173 | http://localhost:5173 | React 18 + Vite + Tailwind SPA with Live Saga Stepper |
 | **API Gateway** | 8080 | http://localhost:8080 | Edge reverse proxy for all `/api/v1/*` routes |
 | **Auth Service** | 8081 | http://localhost:8081 | [Swagger UI](http://localhost:8081/swagger-ui.html) (`/v3/api-docs`) |
 | **Product Service** | 8082 | http://localhost:8082 | [Swagger UI](http://localhost:8082/swagger-ui.html) (`/v3/api-docs`) |
@@ -803,10 +804,16 @@ If running microservices locally via IDE or Gradle:
 # 1. Start supporting infrastructure
 docker compose up -d
 
-# 2. Run any service via Gradle
+# 2. Run backend services via Gradle (examples)
 ./gradlew :services:api-gateway:bootRun
 ./gradlew :services:auth-service:bootRun
 ./gradlew :services:order-service:bootRun
+
+# 3. Start React frontend in development mode
+cd frontend
+npm install
+npm run dev
+# Opens at http://localhost:5173
 ```
 
 ### Option 3: 100% Free Managed Cloud PaaS (Render / Railway + Neon + Upstash)
@@ -826,6 +833,17 @@ See the complete step-by-step guide: [Managed Cloud PaaS Deployment Guide](file:
 
 ``` text
 event-driven-ecommerce/
+│
+├── frontend/                   # ⚛️ React 18 + Vite + Tailwind full-stack web client (:5173)
+│   ├── src/
+│   │   ├── api/                # Typed Axios API clients (withCredentials & correlation ID)
+│   │   ├── components/         # Navbar, CartDrawer, ProductGrid, Live SagaTracker
+│   │   ├── context/            # AuthContext (sessions/roles) & CartContext (guest merge)
+│   │   ├── hooks/              # useAuth, useCart, useOrderSaga
+│   │   ├── pages/              # Catalog, ProductDetail, Cart, Checkout, SagaTracker, Admin
+│   │   └── types/              # TypeScript models aligned with backend DTOs
+│   ├── Dockerfile              # Multi-stage production container (node build -> nginx:alpine)
+│   └── nginx.conf              # SPA routing + API reverse-proxy
 │
 ├── libs/
 │   └── event-contracts/        # Shared event contracts, topics & payload POJOs
