@@ -23,6 +23,9 @@ gateway:
     category:
       path-prefix: /api/v1/categories
       target-uri: ${PRODUCT_SERVICE_URL:http://localhost:8082}
+    admin-product:
+      path-prefix: /api/v1/admin/products
+      target-uri: ${PRODUCT_SERVICE_URL:http://localhost:8082}
     order:
       path-prefix: /api/v1/orders
       target-uri: ${ORDER_SERVICE_URL:http://localhost:8083}
