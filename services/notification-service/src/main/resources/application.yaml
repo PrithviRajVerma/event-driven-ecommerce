@@ -20,6 +20,19 @@ spring:
     enabled: true
     locations: classpath:db/migration
 
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
     properties:
@@ -36,6 +49,9 @@ spring:
         spring.json.trusted.packages: "com.eventdriven.*"
 
 management:
+  health:
+    mail:
+      enabled: false
   endpoints:
     web:
       exposure:

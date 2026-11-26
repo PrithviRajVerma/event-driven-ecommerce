@@ -334,6 +334,8 @@ public class AuthServiceImpl implements AuthService {
 
                     passwordResetTokenRepository.save(passwordResetToken);
 
+                    emailService.sendPasswordResetEmail(user.getEmail(), rawToken);
+
                     log.debug("Forgot password requested for email: {}", email);
                     log.debug("UserId: {}", user.getId());
                     log.debug("passwordResetToken: {}", rawToken);
