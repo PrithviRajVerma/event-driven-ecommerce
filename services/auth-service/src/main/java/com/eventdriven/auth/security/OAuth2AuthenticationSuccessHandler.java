@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.security.core.Authentication;
@@ -36,7 +37,8 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
     private final JwtTokenService jwtTokenService;
     private final AuthCookiesService authCookiesService;
 
-    OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
+    @Value("${app.frontend-url:http://localhost:5173}")
+    private String frontendUrl;
 
     @Override
     @Transactional
@@ -46,6 +48,7 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
             Authentication authentication
     ) throws IOException, ServletException
     {
+        OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
         OAuth2User oAuth2User = (OAuth2User) authentication.getPrincipal();
         String email = oAuth2User.getAttribute("email");
         String providerUserId = oAuth2User.getAttribute("sub");
@@ -115,15 +118,16 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
         refreshSessionRepository.save(refreshSession);
 
         ResponseCookie accessTokenCookie = authCookiesService.createAccessTokenCookie(accessToken);
-        ResponseCookie refreshTokenCookie = authCookiesService.createRefreshTokenCookie(refreshTokenHash);
+        ResponseCookie refreshTokenCookie = authCookiesService.createRefreshTokenCookie(refreshToken);
 
         response.addHeader(HttpHeaders.SET_COOKIE, accessTokenCookie.toString());
         response.addHeader(HttpHeaders.SET_COOKIE, refreshTokenCookie.toString());
 
+        String targetUrl = frontendUrl.endsWith("/") ? frontendUrl : frontendUrl + "/";
         getRedirectStrategy().sendRedirect(
                 request,
                 response,
-                "http://localhost:3000/"
+                targetUrl
         );
 
 
