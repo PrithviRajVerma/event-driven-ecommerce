@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist: Kinetic Goods</title>
+  <meta name="description" content="Saved products ready to move into your active shopping bag.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Primary">
+      <a class="wordmark" href="./index.html">Kinetic Goods</a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="./products.html">Catalog</a></li>
+        <li><a class="nav-link" href="./orders.html">Orders</a></li>
+        <li><a class="nav-link" href="./wishlist.html" aria-current="page">Wishlist</a></li>
+        <li><a class="nav-link" href="./payments.html">Payments</a></li>
+        <li><a class="nav-link" href="./notifications.html">Inbox</a></li>
+        <li><a class="nav-link" href="./admin-products.html">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="link-quiet" href="./login.html">Sign in</a>
+        <button class="btn btn--sm" type="button" data-open-drawer>Bag (2)</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container app-main" id="main-content">
+    <div class="app-head">
+      <div>
+        <h1>Saved wishlist</h1>
+        <p class="lead">Keep track of desk hardware for later and move items straight to your bag.</p>
+      </div>
+      <span class="badge">2 saved</span>
+    </div>
+
+    <div class="catalog-grid">
+      <article class="product-card">
+        <div class="product-card__media" data-slot="wish-1" data-alt="Studio Cans 02 on steel stand">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Panasonic%2C_IFA_2018%2C_Berlin_%28P1070144%29.jpg/1280px-Panasonic%2C_IFA_2018%2C_Berlin_%28P1070144%29.jpg" width="2863" height="3817" alt="Black over-ear headphones on stand" fetchpriority="high">
+        </div>
+        <div class="rail-card__meta">
+          <h2 style="font-size: var(--text-title);"><a href="./product-detail.html">Studio Cans 02</a></h2>
+          <span class="num">$240.00</span>
+        </div>
+        <p>Closed-back reference drivers with replaceable pads.</p>
+        <div class="product-card__foot">
+          <button class="link-quiet" type="button">Remove</button>
+          <a class="btn btn--primary btn--sm" href="./cart.html">Move to bag</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-card__media" data-slot="wish-2" data-alt="Desk Timer 03 on leather strap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Buren_1000_watch_movement.jpg/1280px-Buren_1000_watch_movement.jpg" width="6000" height="4000" alt="Mechanical movement on tan leather strap" loading="lazy">
+        </div>
+        <div class="rail-card__meta">
+          <h2 style="font-size: var(--text-title);"><a href="./product-detail.html">Desk Timer 03</a></h2>
+          <span class="num">$145.00</span>
+        </div>
+        <p>Open-back mechanical movement on vegetable-tanned leather.</p>
+        <div class="product-card__foot">
+          <button class="link-quiet" type="button">Remove</button>
+          <a class="btn btn--primary btn--sm" href="./cart.html">Move to bag</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-credits" data-credits>
+        Photographs: <a href="https://commons.wikimedia.org/wiki/File:Panasonic,_IFA_2018,_Berlin_(P1070144).jpg">Matti Blume</a>,
+        <a href="https://commons.wikimedia.org/wiki/File:Buren_1000_watch_movement.jpg">Raminagrobis</a> (CC BY-SA 4.0, Wikimedia Commons).
+      </p>
+    </div>
+  </footer>
+  <script src="./app.js"></script>
+</body>
+</html>

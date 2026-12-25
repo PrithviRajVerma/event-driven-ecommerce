@@ -2,7 +2,8 @@
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 SERVICE="$1"
-ENV_FILE="$ROOT/.env/$SERVICE.env"
+SHARED_ENV_FILE="$ROOT/.env/app.env"
+SERVICE_ENV_FILE="$ROOT/.env/$SERVICE.env"
 
 if [[ -z "$SERVICE" ]]; then
     echo "Usage: ./run-service.sh <service-name>"
@@ -19,9 +20,13 @@ if [[ ! -d "$SERVICE_PATH" ]]; then
     exit 1
 fi
 
-if [[ ! -f "$ENV_FILE" ]]; then
+if [[ -f "$SHARED_ENV_FILE" ]]; then
+    ENV_FILE="$SHARED_ENV_FILE"
+elif [[ -f "$SERVICE_ENV_FILE" ]]; then
+    ENV_FILE="$SERVICE_ENV_FILE"
+else
     echo "Error: Environment file not found:"
-    echo "  $ENV_FILE"
+    echo "  $SHARED_ENV_FILE (copy from .env.example)"
     exit 1
 fi
 

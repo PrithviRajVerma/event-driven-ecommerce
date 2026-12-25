@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order History: Kinetic Goods</title>
+  <meta name="description" content="All customer orders sorted newest-first with status and live tracking links.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Primary">
+      <a class="wordmark" href="./index.html">Kinetic Goods</a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="./products.html">Catalog</a></li>
+        <li><a class="nav-link" href="./orders.html" aria-current="page">Orders</a></li>
+        <li><a class="nav-link" href="./wishlist.html">Wishlist</a></li>
+        <li><a class="nav-link" href="./payments.html">Payments</a></li>
+        <li><a class="nav-link" href="./notifications.html">Inbox</a></li>
+        <li><a class="nav-link" href="./admin-products.html">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn btn--sm" type="button" data-open-drawer>Bag (2)</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container app-main" id="main-content">
+    <div class="app-head">
+      <div>
+        <h1>Order history</h1>
+        <p class="lead">Your recent orders, sorted newest first.</p>
+      </div>
+      <a class="btn btn--sm" href="./products.html">Browse catalog</a>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Date</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Tracking</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num"><strong>#KG-8492</strong></td>
+          <td>Dec 22, 2026</td>
+          <td>Field Dock 01, Stoneware Cup 05</td>
+          <td class="num">$219.00</td>
+          <td><span class="badge badge--ok">Confirmed</span></td>
+          <td><a class="link-quiet" href="./order-confirmation.html">Live status</a></td>
+        </tr>
+        <tr>
+          <td class="num"><strong>#KG-8410</strong></td>
+          <td>Dec 08, 2026</td>
+          <td>Studio Cans 02</td>
+          <td class="num">$240.00</td>
+          <td><span class="badge badge--ok">Completed</span></td>
+          <td><a class="link-quiet" href="./order-confirmation.html">View receipt</a></td>
+        </tr>
+        <tr>
+          <td class="num"><strong>#KG-8304</strong></td>
+          <td>Nov 19, 2026</td>
+          <td>Nib Pen 04</td>
+          <td class="num">$68.00</td>
+          <td><span class="badge badge--err">Cancelled</span></td>
+          <td><a class="link-quiet" href="./order-confirmation.html">Details</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

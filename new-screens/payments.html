@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payments: Kinetic Goods</title>
+  <meta name="description" content="Customer payment history, transaction statuses, and receipts.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Primary">
+      <a class="wordmark" href="./index.html">Kinetic Goods</a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="./products.html">Catalog</a></li>
+        <li><a class="nav-link" href="./orders.html">Orders</a></li>
+        <li><a class="nav-link" href="./wishlist.html">Wishlist</a></li>
+        <li><a class="nav-link" href="./payments.html" aria-current="page">Payments</a></li>
+        <li><a class="nav-link" href="./notifications.html">Inbox</a></li>
+        <li><a class="nav-link" href="./admin-products.html">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn--sm" href="./orders.html">Orders</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container app-main" id="main-content">
+    <div class="app-head">
+      <div>
+        <h1>Payment history</h1>
+        <p class="lead">Completed charges, refunds, and per-order transaction references.</p>
+      </div>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Transaction</th>
+          <th>Order</th>
+          <th>Date</th>
+          <th>Method</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num"><strong>PAY-3019</strong></td>
+          <td><a class="link-quiet" href="./order-confirmation.html">#KG-8492</a></td>
+          <td>Dec 22, 2026</td>
+          <td>Credit card</td>
+          <td class="num">$219.00</td>
+          <td><span class="badge badge--ok">Completed</span></td>
+        </tr>
+        <tr>
+          <td class="num"><strong>PAY-2944</strong></td>
+          <td><a class="link-quiet" href="./order-confirmation.html">#KG-8410</a></td>
+          <td>Dec 08, 2026</td>
+          <td>Stripe</td>
+          <td class="num">$240.00</td>
+          <td><span class="badge badge--ok">Completed</span></td>
+        </tr>
+        <tr>
+          <td class="num"><strong>PAY-2811</strong></td>
+          <td><a class="link-quiet" href="./order-confirmation.html">#KG-8304</a></td>
+          <td>Nov 19, 2026</td>
+          <td>Credit card</td>
+          <td class="num">$68.00</td>
+          <td><span class="badge badge--warn">Refunded</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify email: Kinetic Goods</title>
+  <meta name="description" content="Confirm your email address or request a fresh verification link.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Primary">
+      <a class="wordmark" href="./index.html">Kinetic Goods</a>
+      <div class="nav-actions">
+        <a class="link-quiet" href="./login.html">Sign in</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container app-main" id="main-content">
+    <div class="auth-wrap">
+      <h1 style="font-size: var(--text-section); margin-bottom: var(--space-xs);">Email verified</h1>
+      <p style="margin-bottom: var(--space-lg); font-size: var(--text-sm);">Your email address is confirmed. You can sign in and complete checkout.</p>
+      <a class="btn btn--primary" href="./login.html" style="width: 100%; margin-bottom: var(--space-lg);">Continue to sign in</a>
+
+      <form class="well" data-endpoint="" novalidate>
+        <div class="field" style="margin-bottom: var(--space-sm);">
+          <label for="resend-email">Need a new verification link?</label>
+          <input class="input" id="resend-email" name="email" type="email" autocomplete="email" placeholder="alex@example.com" required>
+        </div>
+        <button class="btn btn--sm" type="submit" style="width: 100%;">Resend verification email</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

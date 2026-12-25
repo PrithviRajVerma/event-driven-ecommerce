@@ -21,6 +21,21 @@ echo "=========================================================="
 # 1. Start core docker infrastructure
 echo "[1/3] Ensuring Docker backing infrastructure is online..."
 cd "$ROOT_DIR"
+if [ -f "$ROOT_DIR/.env/app.env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  source "$ROOT_DIR/.env/app.env"
+  set +a
+else
+  for env_file in "$ROOT_DIR"/.env/*.env; do
+    if [ -f "$env_file" ]; then
+      set -a
+      # shellcheck disable=SC1090
+      source "$env_file"
+      set +a
+    fi
+  done
+fi
 docker compose up -d
 
 # Array to store background PIDs

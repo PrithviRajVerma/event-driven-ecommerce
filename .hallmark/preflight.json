@@ -1,0 +1,21 @@
+{
+  "scanned": "2026-12-22",
+  "findings": {
+    "fonts": "Bricolage Grotesque (display), Manrope (body), JetBrains Mono (mono) via Google Fonts (frontend/index.html L9-12, frontend/tailwind.config.js L8-12)",
+    "palette": "Warm Editorial Storefront — #F7F5F0 canvas, #FFFFFF surface, #EFECE6 muted, #141413 ink, #166534 forest green brand, #B45309 warm amber (frontend/tailwind.config.js L13-37, PRODUCT.md L31-36)",
+    "motion": "Custom CSS keyframes (drawer-slide-in) and smooth scroll (frontend/src/index.css L6, L76-87)",
+    "spacing": "Tailwind default scale + max-w-7xl container, px-4 sm:px-6 lg:px-8 (frontend/src/App.tsx L60)",
+    "framework": "React 18 + TypeScript + Vite + Tailwind CSS v3 + React Router v6 + TanStack Query + Lucide React (frontend/package.json L11-29)"
+  },
+  "preserve": [
+    "Kinetic Goods brand identity (PRODUCT.md)",
+    "Warm editorial palette & typography tokens",
+    "All 16+ customer & admin flows from frontend.md & App.tsx"
+  ],
+  "introduce": [
+    "Hallmark Floor & app-screen discipline",
+    "Static HTML screens in new-screens/",
+    "tokens.css & base.css",
+    "sloplint --render verification"
+  ]
+}

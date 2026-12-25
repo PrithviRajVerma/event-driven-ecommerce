@@ -1,0 +1,33 @@
+[
+ {
+  "shape": "Conversational FAQ",
+  "theme": "Atelier",
+  "axes": "light/roman-serif/cool",
+  "hero": "Ledge",
+  "nav": "edge-aligned",
+  "footer": "letter close",
+  "imagery": "photographs, library 5, warm",
+  "photos": [
+   "Acer_Swift_3_rear-right_edge.jpg",
+   "Panasonic,_IFA_2018,_Berlin_(P1070144).jpg",
+   "Buren_1000_watch_movement.jpg",
+   "Fountain_pen_writing_(literacy).jpg",
+   "Matcha_tea_latte_with_rosetta_latte_art.jpg"
+  ],
+  "entry": "new-screens/index.html",
+  "fingerprint": "atelier-ledge-0333c0",
+  "sections": [
+   "Hero",
+   "Rail",
+   "Pinned",
+   "FAQ",
+   "StickyBuy",
+   "Footer"
+  ],
+  "signature": "matted print edition and sticky bag bar",
+  "waived": [],
+  "prompt": "Kinetic Goods 16-screen HTML storefront and app suite",
+  "date": "2026-12-22",
+  "mode": "build"
+ }
+]

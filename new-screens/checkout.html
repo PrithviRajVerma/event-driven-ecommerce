@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout: Kinetic Goods</title>
+  <meta name="description" content="Enter shipping details and payment method to complete your order.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Primary">
+      <a class="wordmark" href="./index.html">Kinetic Goods</a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="./products.html">Catalog</a></li>
+        <li><a class="nav-link" href="./orders.html">Orders</a></li>
+        <li><a class="nav-link" href="./wishlist.html">Wishlist</a></li>
+        <li><a class="nav-link" href="./payments.html">Payments</a></li>
+        <li><a class="nav-link" href="./notifications.html">Inbox</a></li>
+        <li><a class="nav-link" href="./admin-products.html">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="link-quiet" href="./cart.html">Edit bag</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container app-main" id="main-content">
+    <div class="app-head">
+      <div>
+        <h1>Checkout</h1>
+        <p class="lead">Complete shipping and payment details to place your order.</p>
+      </div>
+    </div>
+
+    <div class="split-app">
+      <form class="split-app__main stock-card" action="./order-confirmation.html">
+        <h2 style="font-size: var(--text-title); margin-bottom: var(--space-md);">Shipping address</h2>
+        <div class="field">
+          <label for="ship-name">Full name</label>
+          <input class="input" id="ship-name" name="fullName" type="text" autocomplete="name" placeholder="Alex Mercer" required>
+        </div>
+        <div class="field">
+          <label for="ship-street">Street address</label>
+          <input class="input" id="ship-street" name="street" type="text" autocomplete="street-address" placeholder="412 Alder Street, Apt 4B" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-md);">
+          <div class="field">
+            <label for="ship-city">City and state</label>
+            <input class="input" id="ship-city" name="city" type="text" autocomplete="address-level2" placeholder="Portland, OR" required>
+          </div>
+          <div class="field">
+            <label for="ship-zip">Postal code</label>
+            <input class="input" id="ship-zip" name="postalCode" type="text" autocomplete="postal-code" placeholder="97205" required>
+          </div>
+        </div>
+
+        <h2 style="font-size: var(--text-title); margin: var(--space-lg) 0 var(--space-md);">Payment method</h2>
+        <div class="field">
+          <label for="pay-method">Method</label>
+          <select class="select" id="pay-method" name="paymentMethod">
+            <option value="CREDIT_CARD">Credit card</option>
+            <option value="STRIPE">Stripe checkout</option>
+          </select>
+        </div>
+
+        <div style="margin-top: var(--space-lg); display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);">
+          <span style="font-size: var(--text-xs); color: var(--color-muted);">Order reserves inventory upon submission.</span>
+          <button class="btn btn--primary" type="submit">Place order ($219.00)</button>
+        </div>
+      </form>
+
+      <aside class="split-app__side well" aria-label="Bag items">
+        <h2 style="font-size: var(--text-title); margin-bottom: var(--space-md);">In your bag</h2>
+        <div class="ruled" style="font-size: var(--text-sm);">
+          <div style="display: flex; justify-content: space-between; padding-block: var(--space-sm);">
+            <span>Field Dock 01 x 1</span>
+            <span class="num">$185.00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding-block: var(--space-sm);">
+            <span>Stoneware Cup 05 x 1</span>
+            <span class="num">$34.00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding-block: var(--space-sm);">
+            <span>Express shipping</span>
+            <span>Free</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding-block: var(--space-sm);">
+            <strong>Total</strong>
+            <strong class="num">$219.00</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

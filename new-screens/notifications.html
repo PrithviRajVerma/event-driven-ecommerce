@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications: Kinetic Goods</title>
+  <meta name="description" content="Order confirmations, shipping updates, and account messages sent to your email.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Primary">
+      <a class="wordmark" href="./index.html">Kinetic Goods</a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="./products.html">Catalog</a></li>
+        <li><a class="nav-link" href="./orders.html">Orders</a></li>
+        <li><a class="nav-link" href="./wishlist.html">Wishlist</a></li>
+        <li><a class="nav-link" href="./payments.html">Payments</a></li>
+        <li><a class="nav-link" href="./notifications.html" aria-current="page">Inbox</a></li>
+        <li><a class="nav-link" href="./admin-products.html">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn--sm" href="./orders.html">Orders</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container app-main" id="main-content">
+    <div class="app-head">
+      <div>
+        <h1>Message center</h1>
+        <p class="lead">Order confirmations, payment receipts, and account notices.</p>
+      </div>
+      <span class="badge">3 messages</span>
+    </div>
+
+    <div class="ruled">
+      <article class="faq-row">
+        <div class="faq-row__q">Order #KG-8492 confirmed</div>
+        <div class="faq-row__a">
+          <p>Sent Dec 22, 2026 to alex@example.com. Inventory reserved and payment settled for $219.00.</p>
+          <a class="link-quiet" href="./order-confirmation.html">Inspect order</a>
+        </div>
+      </article>
+      <article class="faq-row">
+        <div class="faq-row__q">Order #KG-8410 delivered</div>
+        <div class="faq-row__a">
+          <p>Sent Dec 11, 2026 to alex@example.com. Studio Cans 02 marked as delivered at Portland, OR.</p>
+          <a class="link-quiet" href="./orders.html">View order history</a>
+        </div>
+      </article>
+      <article class="faq-row">
+        <div class="faq-row__q">Email address verified</div>
+        <div class="faq-row__a">
+          <p>Sent Nov 14, 2026 to alex@example.com. Your Kinetic Goods account is active.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
