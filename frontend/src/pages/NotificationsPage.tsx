@@ -1,25 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bell, ArrowRight, ChevronRight } from 'lucide-react';
-import { orderApi } from '../api/orderApi';
 import { notificationApi } from '../api/notificationApi';
+import { useAuth } from '../hooks/useAuth';
 import { NotificationItem } from '../types/notification';
 import { Badge } from '../components/common/Badge';
 
 export const NotificationsPage: React.FC = () => {
+  const { user, isLoading: authLoading } = useAuth();
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     document.title = 'Notifications | Kinetic Goods';
+    if (authLoading) return;
+    if (!user?.id) {
+      setIsLoading(false);
+      return;
+    }
+
     const load = async () => {
       try {
-        const orders = await orderApi.getOrders();
-        const customerId = orders.find((o) => o.customerId)?.customerId;
-        if (customerId) {
-          const data = await notificationApi.getCustomerNotifications(customerId);
-          setNotifications(data);
-        }
+        const data = await notificationApi.getCustomerNotifications(user.id);
+        setNotifications(data);
       } catch (err) {
         console.error('Failed to load notifications', err);
       } finally {
@@ -27,7 +30,7 @@ export const NotificationsPage: React.FC = () => {
       }
     };
     load();
-  }, []);
+  }, [user?.id, authLoading]);
 
   if (isLoading) {
     return (

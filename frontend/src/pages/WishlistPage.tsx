@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag, Trash2, ArrowRight } from 'lucide-react';
 import { cartApi } from '../api/cartApi';
+import { productApi } from '../api/productApi';
 import { useCart } from '../hooks/useCart';
 import { useWishlist } from '../context/WishlistContext';
 import { useToast } from '../context/ToastContext';
@@ -19,9 +20,11 @@ export const WishlistPage: React.FC = () => {
     refreshWishlist();
   }, [refreshWishlist]);
 
-  const handleMoveToCart = async (productId: string) => {
+  const handleMoveToCart = async (productId: string, unitPrice?: number) => {
     try {
-      await cartApi.moveWishlistItemToCart(productId, 1);
+      const resolvedPrice =
+        unitPrice ?? (await productApi.getProductById(productId)).price;
+      await cartApi.moveWishlistItemToCart(productId, 1, resolvedPrice);
       await Promise.all([refreshCart(), refreshWishlist()]);
       showToast('Moved item to your shopping bag.', 'success');
       openDrawer();
@@ -110,7 +113,7 @@ export const WishlistPage: React.FC = () => {
                 <div className="flex items-center gap-2.5 self-end sm:self-center">
                   <button
                     type="button"
-                    onClick={() => handleMoveToCart(item.productId)}
+                    onClick={() => handleMoveToCart(item.productId, item.product?.price)}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#166534] hover:bg-[#14532D] text-white text-xs font-semibold transition"
                   >
                     <ShoppingBag className="w-3.5 h-3.5" />

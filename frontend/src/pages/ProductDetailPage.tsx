@@ -96,7 +96,7 @@ export const ProductDetailPage: React.FC = () => {
   const handleAddToCart = async () => {
     setIsAdding(true);
     try {
-      await addToCart(product.id, quantity);
+      await addToCart(product.id, quantity, product.price);
     } catch {
       showToast('Could not add item to bag. Please try again.', 'error');
     } finally {

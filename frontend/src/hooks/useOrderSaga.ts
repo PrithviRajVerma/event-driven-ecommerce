@@ -32,7 +32,7 @@ export function useOrderSaga(orderId: string | null) {
         setOrder(data);
         setError(null);
 
-        if (data.status === 'PENDING') {
+        if (data.status === 'PENDING' || data.status === 'CONFIRMED') {
           setIsPolling(true);
           pollTimerRef.current = setTimeout(fetchOrder, 1500);
         } else {
@@ -84,11 +84,11 @@ export function useOrderSaga(orderId: string | null) {
       title: 'Payment Verified',
       description: 'Your payment method has been authorized and securely processed.',
       status:
-        status === 'CONFIRMED' || status === 'COMPLETED'
+        status === 'COMPLETED'
           ? 'completed'
           : status === 'CANCELLED'
           ? 'failed'
-          : status === 'PENDING'
+          : status === 'PENDING' || status === 'CONFIRMED'
           ? 'in_progress'
           : 'pending',
       topic: 'payment',
@@ -101,10 +101,12 @@ export function useOrderSaga(orderId: string | null) {
           ? 'This order was cancelled and any reserved items or charges have been released.'
           : 'Your order is confirmed and a receipt has been sent to your email.',
       status:
-        status === 'CONFIRMED' || status === 'COMPLETED'
+        status === 'COMPLETED'
           ? 'completed'
           : status === 'CANCELLED'
           ? 'failed'
+          : status === 'CONFIRMED'
+          ? 'in_progress'
           : 'pending',
       topic: 'fulfillment',
     },

@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { ToastProvider } from './context/ToastContext';
 import { WishlistProvider } from './context/WishlistContext';
@@ -34,6 +34,24 @@ const queryClient = new QueryClient({
   },
 });
 
+const RequireAdmin: React.FC<{ children: React.ReactElement }> = ({ children }) => {
+  const { isAuthenticated, isAdmin, isLoading } = useAuth();
+  if (isLoading) {
+    return (
+      <div className="py-20 text-center text-sm text-[#57534E]">
+        Verifying admin access...
+      </div>
+    );
+  }
+  if (!isAuthenticated) {
+    return <Navigate to="/login?redirect=/admin/products" replace />;
+  }
+  if (!isAdmin) {
+    return <Navigate to="/" replace />;
+  }
+  return children;
+};
+
 export const App: React.FC = () => {
   return (
     <QueryClientProvider client={queryClient}>
@@ -65,7 +83,14 @@ export const App: React.FC = () => {
                       <Route path="/verify-email" element={<VerifyEmailPage />} />
                       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                       <Route path="/reset-password" element={<ResetPasswordPage />} />
-                      <Route path="/admin/products" element={<AdminProductsPage />} />
+                      <Route
+                        path="/admin/products"
+                        element={
+                          <RequireAdmin>
+                            <AdminProductsPage />
+                          </RequireAdmin>
+                        }
+                      />
                       <Route path="*" element={<Navigate to="/" replace />} />
                     </Routes>
                   </main>

@@ -20,6 +20,7 @@ export const AdminProductsPage: React.FC = () => {
     'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600'
   );
   const [active, setActive] = useState(true);
+  const [initialStock, setInitialStock] = useState('100');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Inventory state
@@ -72,6 +73,7 @@ export const AdminProductsPage: React.FC = () => {
     setPrice('49.99');
     setImageUrl('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600');
     setActive(true);
+    setInitialStock('100');
     productDialogRef.current?.showModal();
   };
 
@@ -136,8 +138,12 @@ export const AdminProductsPage: React.FC = () => {
           imageUrl,
           active,
         });
+        const parsedStock = Math.max(0, parseInt(initialStock, 10) || 0);
         try {
-          await inventoryApi.createInventory({ productId: newProd.id, availableQuantity: 100 });
+          await inventoryApi.createInventory({
+            productId: newProd.id,
+            availableQuantity: parsedStock,
+          });
         } catch {
           // Optional if inventory record already initialized asynchronously
         }
@@ -264,12 +270,22 @@ export const AdminProductsPage: React.FC = () => {
                       <td className="p-4 font-semibold tabular-nums">
                         {stock === undefined ? (
                           <span className="text-[#78716C]">...</span>
-                        ) : stock === null ? (
-                          <span className="text-amber-700">Unset</span>
                         ) : (
-                          <span className={stock <= 5 ? 'text-amber-700' : 'text-[#141413]'}>
-                            {stock} units
-                          </span>
+                          <button
+                            type="button"
+                            onClick={() => openStockDialog(product)}
+                            title="Click to update stock availability"
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition ${
+                              stock === null || stock <= 5
+                                ? 'bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100'
+                                : 'bg-[#F7F5F0] border-[#E6E2D8] text-[#141413] hover:border-[#141413]/40'
+                            }`}
+                          >
+                            <span>{stock === null ? 'Unset' : `${stock} units`}</span>
+                            <span className="text-[10px] font-medium text-[#57534E] underline">
+                              Edit
+                            </span>
+                          </button>
                         )}
                       </td>
                       <td className="p-4">
@@ -292,10 +308,12 @@ export const AdminProductsPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openStockDialog(product)}
+                          title="Manage stock availability"
                           aria-label={`Manage stock for ${product.name}`}
-                          className="p-2 text-[#166534] hover:bg-[#F0FDF4] rounded-lg transition"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] rounded-lg font-semibold transition align-middle"
                         >
-                          <PackagePlus className="w-4 h-4" />
+                          <PackagePlus className="w-3.5 h-3.5" />
+                          <span>Stock</span>
                         </button>
                         <button
                           type="button"
@@ -366,19 +384,38 @@ export const AdminProductsPage: React.FC = () => {
             />
           </div>
 
-          <div>
-            <label htmlFor="prod-price" className="block font-semibold text-[#57534E] mb-1">
-              Price (USD)
-            </label>
-            <input
-              id="prod-price"
-              type="number"
-              step="0.01"
-              required
-              value={price}
-              onChange={(e) => setPrice(e.target.value)}
-              className="w-full p-2.5 bg-[#F7F5F0] border border-[#E6E2D8] rounded-xl text-sm text-[#141413] tabular-nums"
-            />
+          <div className={editingProduct ? '' : 'grid grid-cols-2 gap-3'}>
+            <div>
+              <label htmlFor="prod-price" className="block font-semibold text-[#57534E] mb-1">
+                Price (USD)
+              </label>
+              <input
+                id="prod-price"
+                type="number"
+                step="0.01"
+                required
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+                className="w-full p-2.5 bg-[#F7F5F0] border border-[#E6E2D8] rounded-xl text-sm text-[#141413] tabular-nums"
+              />
+            </div>
+
+            {!editingProduct && (
+              <div>
+                <label htmlFor="prod-stock" className="block font-semibold text-[#57534E] mb-1">
+                  Initial Stock
+                </label>
+                <input
+                  id="prod-stock"
+                  type="number"
+                  min={0}
+                  required
+                  value={initialStock}
+                  onChange={(e) => setInitialStock(e.target.value)}
+                  className="w-full p-2.5 bg-[#F7F5F0] border border-[#E6E2D8] rounded-xl text-sm text-[#141413] tabular-nums"
+                />
+              </div>
+            )}
           </div>
 
           <div>
@@ -445,7 +482,17 @@ export const AdminProductsPage: React.FC = () => {
         </div>
 
         <p className="text-xs text-[#57534E] mb-4">
-          Updating stock for <strong className="text-[#141413]">{stockModalProduct?.name}</strong>.
+          Updating stock for <strong className="text-[#141413]">{stockModalProduct?.name}</strong>
+          {stockModalProduct && (
+            <>
+              {' '}
+              (current:{' '}
+              <strong className="text-[#141413]">
+                {stockMap[stockModalProduct.id] ?? 'Unset'}
+              </strong>
+              ).
+            </>
+          )}
         </p>
 
         <form onSubmit={handleSaveStock} className="space-y-4">

@@ -26,28 +26,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const checkAuth = async () => {
     try {
-      // First probe admin access
-      try {
-        await authApi.checkAdminRole();
-        const savedUser = localStorage.getItem('auth_user');
-        const email = savedUser ? JSON.parse(savedUser).email : 'admin@ecommerce.com';
-        const adminUser: User = { id: 'admin', email, role: 'ADMIN', emailVerified: true };
-        setUser(adminUser);
-        localStorage.setItem('auth_user', JSON.stringify(adminUser));
-        return;
-      } catch (adminErr: any) {
-        if (adminErr.response?.status === 401) {
-          throw adminErr; // Unauthenticated
-        }
-        // If 403, try regular user
+      const me = await authApi.getMe();
+      setUser(me);
+      localStorage.setItem('auth_user', JSON.stringify(me));
+      const guestCartId = localStorage.getItem('guestCartId');
+      if (guestCartId) {
+        await cartApi.mergeGuestCart(guestCartId).catch(() => {});
       }
-
-      await authApi.checkUserRole();
-      const savedUser = localStorage.getItem('auth_user');
-      const email = savedUser ? JSON.parse(savedUser).email : 'user@ecommerce.com';
-      const normalUser: User = { id: 'user', email, role: 'USER', emailVerified: true };
-      setUser(normalUser);
-      localStorage.setItem('auth_user', JSON.stringify(normalUser));
     } catch {
       setUser(null);
       localStorage.removeItem('auth_user');
@@ -64,23 +49,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setIsLoading(true);
     try {
       await authApi.login(credentials);
-      // Determine role after login
-      let role: 'USER' | 'ADMIN' = 'USER';
-      try {
-        await authApi.checkAdminRole();
-        role = 'ADMIN';
-      } catch {
-        // regular user
-      }
-
-      const loggedInUser: User = {
-        id: credentials.email,
-        email: credentials.email,
-        role,
-        emailVerified: true,
-      };
-      setUser(loggedInUser);
-      localStorage.setItem('auth_user', JSON.stringify(loggedInUser));
+      const me = await authApi.getMe();
+      setUser(me);
+      localStorage.setItem('auth_user', JSON.stringify(me));
 
       // Merge guest cart into user cart
       const guestCartId = getOrCreateGuestCartId();

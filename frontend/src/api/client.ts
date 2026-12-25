@@ -78,7 +78,7 @@ apiClient.interceptors.response.use(
         return apiClient(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError);
-        localStorage.removeItem('user');
+        localStorage.removeItem('auth_user');
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;

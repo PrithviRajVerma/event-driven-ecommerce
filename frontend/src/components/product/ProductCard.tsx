@@ -27,7 +27,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     e.stopPropagation();
     setIsAdding(true);
     try {
-      await addToCart(product.id, 1);
+      await addToCart(product.id, 1, product.price);
     } catch {
       showToast('Could not add item to bag. Please try again.', 'error');
     } finally {

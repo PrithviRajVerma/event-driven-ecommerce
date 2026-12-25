@@ -51,7 +51,14 @@ export const cartApi = {
     return data;
   },
 
-  moveWishlistItemToCart: async (productId: string, quantity = 1): Promise<void> => {
-    await apiClient.post(`/wishlist/items/${productId}/move-to-cart`, { quantity });
+  moveWishlistItemToCart: async (
+    productId: string,
+    quantity = 1,
+    unitPrice: number
+  ): Promise<void> => {
+    await apiClient.post(`/wishlist/items/${productId}/move-to-cart`, {
+      quantity,
+      unitPrice,
+    });
   },
 };

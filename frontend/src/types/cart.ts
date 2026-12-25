@@ -22,6 +22,7 @@ export interface Cart {
 export interface AddToCartRequest {
   productId: string;
   quantity: number;
+  unitPrice: number;
 }
 
 export interface UpdateCartItemRequest {

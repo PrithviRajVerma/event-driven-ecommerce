@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import { Wishlist } from '../types/cart';
 import { cartApi } from '../api/cartApi';
+import { productApi } from '../api/productApi';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from './ToastContext';
 
@@ -22,6 +23,35 @@ export const WishlistProvider: React.FC<{ children: ReactNode }> = ({ children }
   const [wishlist, setWishlist] = useState<Wishlist | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
+  const hydrateWishlistProducts = async (raw: Wishlist): Promise<Wishlist> => {
+    if (!raw?.items?.length) return raw;
+    const needsHydration = raw.items.some((i) => !i.product);
+    if (!needsHydration) return raw;
+    try {
+      const products = await productApi.getActiveProducts();
+      const map = new Map(products.map((p) => [p.id, p]));
+      return {
+        ...raw,
+        items: raw.items.map((item) => {
+          const prod = map.get(item.productId);
+          return prod
+            ? {
+                ...item,
+                product: {
+                  name: prod.name,
+                  description: prod.description,
+                  price: prod.price,
+                  imageUrl: prod.imageUrl,
+                },
+              }
+            : item;
+        }),
+      };
+    } catch {
+      return raw;
+    }
+  };
+
   const refreshWishlist = useCallback(async () => {
     if (!isAuthenticated) {
       setWishlist(null);
@@ -30,7 +60,7 @@ export const WishlistProvider: React.FC<{ children: ReactNode }> = ({ children }
     setIsLoading(true);
     try {
       const data = await cartApi.getWishlist();
-      setWishlist(data);
+      setWishlist(await hydrateWishlistProducts(data));
     } catch (err) {
       console.error('Failed to load wishlist', err);
     } finally {
@@ -61,11 +91,11 @@ export const WishlistProvider: React.FC<{ children: ReactNode }> = ({ children }
     try {
       if (isInWishlist(productId)) {
         const updated = await cartApi.removeFromWishlist(productId);
-        setWishlist(updated);
+        setWishlist(await hydrateWishlistProducts(updated));
         showToast('Removed from your wishlist.', 'info');
       } else {
         const updated = await cartApi.addToWishlist(productId);
-        setWishlist(updated);
+        setWishlist(await hydrateWishlistProducts(updated));
         showToast('Saved to your wishlist.', 'success', {
           label: 'View',
           to: '/wishlist',
@@ -80,7 +110,7 @@ export const WishlistProvider: React.FC<{ children: ReactNode }> = ({ children }
   const removeFromWishlist = async (productId: string) => {
     try {
       const updated = await cartApi.removeFromWishlist(productId);
-      setWishlist(updated);
+      setWishlist(await hydrateWishlistProducts(updated));
       showToast('Removed from wishlist.', 'info');
     } catch (err) {
       console.error('Failed to remove wishlist item', err);

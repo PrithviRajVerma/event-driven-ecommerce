@@ -46,4 +46,9 @@ export const authApi = {
     const { data } = await apiClient.get<string>('/auth/test-admin');
     return data;
   },
+
+  getMe: async (): Promise<User> => {
+    const { data } = await apiClient.get<User>('/auth/me');
+    return data;
+  },
 };
