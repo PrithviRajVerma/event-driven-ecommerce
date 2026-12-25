@@ -22,7 +22,9 @@ public record UpdateProductRequest(
         String currency,
 
         @Size(max = 2048)
-        String imageUrl
+        String imageUrl,
+
+        Boolean active
 
 ) {
 }

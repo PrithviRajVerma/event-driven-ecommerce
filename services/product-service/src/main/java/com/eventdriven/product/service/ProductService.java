@@ -94,6 +94,9 @@ public class ProductService {
         product.setPrice(request.price());
         product.setCurrency(request.currency().toUpperCase(Locale.ROOT));
         product.setImageUrl(request.imageUrl());
+        if (request.active() != null) {
+            product.setActive(request.active());
+        }
         product.setUpdatedAt(OffsetDateTime.now(ZoneOffset.UTC));
 
         return productMapper.toProductResponse(product);

@@ -207,14 +207,49 @@ public class InventoryService {
     }
 
     @Transactional
+    public void confirmOrderInventory(UUID orderId) {
+        if (orderId == null) {
+            log.warn("Cannot confirm inventory for null orderId");
+            return;
+        }
+
+        List<OrderReservation> activeReservations = orderReservationRepository
+                .findByOrderIdAndStatus(orderId, ReservationStatus.RESERVED);
+
+        if (activeReservations.isEmpty()) {
+            log.debug("No RESERVED reservations found to confirm for order {}", orderId);
+            return;
+        }
+
+        for (OrderReservation reservation : activeReservations) {
+            inventoryRepository.findByProductId(reservation.getProductId()).ifPresent(inv -> {
+                inv.setReservedQuantity(Math.max(0, inv.getReservedQuantity() - reservation.getQuantity()));
+                inv.setUpdatedAt(OffsetDateTime.now(ZoneOffset.UTC));
+                inventoryRepository.save(inv);
+            });
+
+            reservation.setStatus(ReservationStatus.CONFIRMED);
+            orderReservationRepository.save(reservation);
+        }
+
+        log.info("Confirmed inventory reservations for order {} ({} items)", orderId, activeReservations.size());
+    }
+
+    @Transactional
     public List<InventoryReleasedEvent.ReleasedItem> releaseOrderInventory(UUID orderId, String reason) {
         if (orderId == null) {
             log.warn("Cannot release inventory for null orderId");
             return List.of();
         }
 
-        List<OrderReservation> activeReservations = orderReservationRepository
+        List<OrderReservation> reservedList = orderReservationRepository
                 .findByOrderIdAndStatus(orderId, ReservationStatus.RESERVED);
+        List<OrderReservation> confirmedList = orderReservationRepository
+                .findByOrderIdAndStatus(orderId, ReservationStatus.CONFIRMED);
+
+        List<OrderReservation> activeReservations = new ArrayList<>(reservedList.size() + confirmedList.size());
+        activeReservations.addAll(reservedList);
+        activeReservations.addAll(confirmedList);
 
         if (activeReservations.isEmpty()) {
             log.warn("No active reservations found to release for order {}", orderId);
@@ -224,9 +259,12 @@ public class InventoryService {
         List<InventoryReleasedEvent.ReleasedItem> releasedItems = new ArrayList<>();
 
         for (OrderReservation reservation : activeReservations) {
+            boolean wasReserved = reservation.getStatus() == ReservationStatus.RESERVED;
             inventoryRepository.findByProductId(reservation.getProductId()).ifPresent(inv -> {
                 inv.setAvailableQuantity(inv.getAvailableQuantity() + reservation.getQuantity());
-                inv.setReservedQuantity(Math.max(0, inv.getReservedQuantity() - reservation.getQuantity()));
+                if (wasReserved) {
+                    inv.setReservedQuantity(Math.max(0, inv.getReservedQuantity() - reservation.getQuantity()));
+                }
                 inv.setUpdatedAt(OffsetDateTime.now(ZoneOffset.UTC));
                 inventoryRepository.save(inv);
             });

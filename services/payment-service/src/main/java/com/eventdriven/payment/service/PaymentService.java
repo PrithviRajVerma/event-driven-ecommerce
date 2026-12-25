@@ -144,6 +144,28 @@ public class PaymentService {
         return processPayment(request);
     }
 
+    @Transactional
+    public void refundOrderPayment(UUID orderId, String reason) {
+        if (orderId == null) {
+            log.warn("Cannot refund payment for null orderId");
+            return;
+        }
+
+        paymentRepository.findByOrderId(orderId).ifPresent(payment -> {
+            if (payment.getStatus() == PaymentStatus.COMPLETED) {
+                payment.setStatus(PaymentStatus.REFUNDED);
+                if (reason != null && !reason.isBlank()) {
+                    payment.setFailureReason("Refunded: " + reason);
+                }
+                paymentRepository.save(payment);
+                log.info("Refunded payment {} for cancelled order {}", payment.getId(), orderId);
+            } else {
+                log.debug("Payment {} for order {} is in status {}; no refund needed",
+                        payment.getId(), orderId, payment.getStatus());
+            }
+        });
+    }
+
     @Transactional(readOnly = true)
     public PaymentResponse getPaymentByOrderId(UUID orderId, UUID customerId) {
         if (customerId == null) {
