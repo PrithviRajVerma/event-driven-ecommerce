@@ -3,6 +3,7 @@ package com.eventdriven.auth.controller;
 import com.eventdriven.auth.dto.auth.*;
 import com.eventdriven.auth.dto.response.AuthResponse;
 import com.eventdriven.auth.dto.response.MessageResponse;
+import com.eventdriven.auth.dto.response.UserProfileResponse;
 import com.eventdriven.auth.exception.RateLimitExceededException;
 import com.eventdriven.auth.service.AuthCookiesService;
 import com.eventdriven.auth.service.AuthService;
@@ -14,9 +15,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.*;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -119,12 +122,17 @@ public class AuthController {
     @PostMapping("/logout")
     @Operation(summary = "User logout", description = "Revokes the active refresh session and clears authentication cookies.")
     public ResponseEntity<MessageResponse> logout(
-            @CookieValue(name = "refreshToken") String refreshToken
+            @CookieValue(name = "refreshToken", required = false) String refreshToken
     ) {
-        RefreshTokenRequest request = new RefreshTokenRequest();
-        request.setRefreshToken(refreshToken);
-
-        authService.logout(request);
+        if (refreshToken != null && !refreshToken.isBlank()) {
+            RefreshTokenRequest request = new RefreshTokenRequest();
+            request.setRefreshToken(refreshToken);
+            try {
+                authService.logout(request);
+            } catch (Exception ignored) {
+                // Always clear cookies even if session is already expired/revoked
+            }
+        }
 
         ResponseCookie accessCookie = authCookieService.clearAccessTokenCookie();
         ResponseCookie refreshCookie = authCookieService.clearRefreshTokenCookie();
@@ -133,6 +141,16 @@ public class AuthController {
                 .header(HttpHeaders.SET_COOKIE, accessCookie.toString())
                 .header(HttpHeaders.SET_COOKIE, refreshCookie.toString())
                 .body(new MessageResponse("Logout Successfull"));
+    }
+
+    @GetMapping("/me")
+    @Operation(summary = "Get current authenticated user", description = "Returns the authenticated user's ID, email, roles, and verification status.")
+    public ResponseEntity<UserProfileResponse> me(Authentication authentication) {
+        if (authentication == null || authentication.getPrincipal() == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        UUID userId = UUID.fromString(authentication.getPrincipal().toString());
+        return ResponseEntity.ok(authService.getCurrentUser(userId));
     }
 
     @GetMapping("/test-user")

@@ -3,6 +3,7 @@ package com.eventdriven.auth.service;
 import com.eventdriven.auth.dto.auth.*;
 import com.eventdriven.auth.dto.response.AuthResponse;
 import com.eventdriven.auth.dto.response.MessageResponse;
+import com.eventdriven.auth.dto.response.UserProfileResponse;
 import com.eventdriven.auth.entity.*;
 import com.eventdriven.auth.enums.UserStatus;
 import com.eventdriven.auth.exception.*;
@@ -20,6 +21,7 @@ import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Slf4j
 @Service
@@ -385,5 +387,25 @@ public class AuthServiceImpl implements AuthService {
         }
 
         return new MessageResponse("Password Reset Successful.");
+    }
+
+    @Override
+    public UserProfileResponse getCurrentUser(UUID userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(InvalidCredentialsException::new);
+
+        List<String> roles = userRoleRepository.findByUserId(userId).stream()
+                .map(userRole -> userRole.getRole().getName())
+                .toList();
+
+        String primaryRole = roles.contains("ADMIN") ? "ADMIN" : "USER";
+
+        return UserProfileResponse.builder()
+                .id(user.getId())
+                .email(user.getEmail())
+                .role(primaryRole)
+                .roles(roles)
+                .emailVerified(Boolean.TRUE.equals(user.getEmailVerified()))
+                .build();
     }
 }

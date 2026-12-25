@@ -57,13 +57,13 @@ spring:
 
 security:
   jwt:
-    secret: ${JWT_SECRET:H7DFRJlgL/nx5ftSvz0r97c7AXeThNITkB5Oy3kuZPg=}
+    secret: ${JWT_SECRET}
     access-token-expiration: 900000
     issuer: auth-service
 
   cookies:
-    secure: false
-    same-site: Lax
+    secure: ${COOKIE_SECURE:false}
+    same-site: ${COOKIE_SAME_SITE:Lax}
 
 management:
   health:
@@ -94,9 +94,9 @@ logging:
     level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"
   level:
     root: INFO
-    org.springframework.web: DEBUG
-    org.springframework.security: DEBUG
-    com.eventdriven.auth: DEBUG
+    org.springframework.web: ${LOG_LEVEL_SPRING_WEB:INFO}
+    org.springframework.security: ${LOG_LEVEL_SPRING_SECURITY:INFO}
+    com.eventdriven.auth: ${LOG_LEVEL_APP:INFO}
 
 springdoc:
   api-docs:

@@ -17,6 +17,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.web.authentication.SimpleUrlAuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
 
 import java.io.IOException;
 import java.time.OffsetDateTime;
@@ -52,6 +53,12 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
         OAuth2User oAuth2User = (OAuth2User) authentication.getPrincipal();
         String email = oAuth2User.getAttribute("email");
         String providerUserId = oAuth2User.getAttribute("sub");
+        Boolean emailVerified = oAuth2User.getAttribute("email_verified");
+
+        if (!StringUtils.hasText(email) || !StringUtils.hasText(providerUserId) || !Boolean.TRUE.equals(emailVerified)) {
+            redirectWithError(request, response, "unverified_email");
+            return;
+        }
 
         OAuthAccount oAuthAccount = oAuthAccountRepository.findByProviderAndProviderUserId(
                 OAuthProvider.GOOGLE,
@@ -62,8 +69,17 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
 
         if(oAuthAccount != null){
             user = oAuthAccount.getUser();
+            if (user.getStatus() != UserStatus.ACTIVE) {
+                redirectWithError(request, response, "account_disabled");
+                return;
+            }
         }else{
             user = userRepository.findByEmail(email).orElse(null);
+
+            if (user != null && user.getStatus() != UserStatus.ACTIVE) {
+                redirectWithError(request, response, "account_disabled");
+                return;
+            }
 
             if(user == null){
                 user = new User();
@@ -123,7 +139,7 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
         response.addHeader(HttpHeaders.SET_COOKIE, accessTokenCookie.toString());
         response.addHeader(HttpHeaders.SET_COOKIE, refreshTokenCookie.toString());
 
-        String targetUrl = frontendUrl.endsWith("/") ? frontendUrl : frontendUrl + "/";
+        String targetUrl = normalizedFrontendUrl();
         getRedirectStrategy().sendRedirect(
                 request,
                 response,
@@ -131,6 +147,22 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
         );
 
 
+    }
+
+    private String normalizedFrontendUrl() {
+        return frontendUrl.endsWith("/") ? frontendUrl : frontendUrl + "/";
+    }
+
+    private void redirectWithError(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            String errorCode
+    ) throws IOException {
+        getRedirectStrategy().sendRedirect(
+                request,
+                response,
+                normalizedFrontendUrl() + "login?error=" + errorCode
+        );
     }
 
 }

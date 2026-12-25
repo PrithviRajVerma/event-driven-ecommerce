@@ -1,17 +1,22 @@
 package com.eventdriven.auth.security;
 
 import com.eventdriven.auth.entity.User;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.SimpleUrlAuthenticationFailureHandler;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @EnableMethodSecurity
 @Configuration
 public class SecurityConfig {
+
+    @Value("${app.frontend-url:http://localhost:5173}")
+    private String frontendUrl;
 
     @Bean
     public SecurityFilterChain securityFilterChain(
@@ -46,7 +51,10 @@ public class SecurityConfig {
                 ).permitAll().anyRequest().authenticated())
                 .oauth2Login(
                         oAuth -> {
-                            oAuth.successHandler(oAuth2AuthenticationSuccessHandler);
+                            String failureUrl = (frontendUrl.endsWith("/") ? frontendUrl : frontendUrl + "/")
+                                    + "login?error=oauth_failed";
+                            oAuth.successHandler(oAuth2AuthenticationSuccessHandler)
+                                    .failureHandler(new SimpleUrlAuthenticationFailureHandler(failureUrl));
                         }
                 )
                 .addFilterBefore(

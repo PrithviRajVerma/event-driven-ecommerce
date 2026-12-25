@@ -3,6 +3,9 @@ package com.eventdriven.auth.service;
 import com.eventdriven.auth.dto.auth.*;
 import com.eventdriven.auth.dto.response.AuthResponse;
 import com.eventdriven.auth.dto.response.MessageResponse;
+import com.eventdriven.auth.dto.response.UserProfileResponse;
+
+import java.util.UUID;
 
 public interface AuthService {
 
@@ -21,5 +24,7 @@ public interface AuthService {
     MessageResponse forgotPassword(String email);
 
     MessageResponse resetPassword(ResetPasswordRequest request);
+
+    UserProfileResponse getCurrentUser(UUID userId);
 
 }
