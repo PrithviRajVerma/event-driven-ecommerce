@@ -86,19 +86,10 @@ for s in "${services[@]}"; do
   fi
 done
 
-# 3. Start React frontend
-echo "[3/3] Starting React Vite frontend..."
-cd "$ROOT_DIR/frontend"
-nohup npm run dev -- --port 5173 --host > "$LOGS_DIR/frontend.log" 2>&1 &
-frontend_pid=$!
-PIDS+=("$frontend_pid")
-echo "$frontend_pid" >> "$PID_FILE"
-
 echo ""
 echo "=========================================================="
 echo " All processes launched!"
 echo "=========================================================="
-echo "  Web Frontend:       http://localhost:5173"
 echo "  API Gateway:        http://localhost:8080"
 echo "  Kafka Web UI:       http://localhost:8090"
 echo "  Grafana Dashboards: http://localhost:3001 (admin / admin)"
