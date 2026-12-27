@@ -41,3 +41,5 @@ out/
 logs/
 screens/
 new-screens/
+*.md
+!README.md
